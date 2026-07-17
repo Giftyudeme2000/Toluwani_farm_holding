@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toluwani Farm | Fresh Produce & Agribusiness Consulting</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="logo">🌾 Toluwani Farm</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#services">Our Offerings</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Sustaining Generations Through Agriculture</h1>
+            <p>Premium crops, poultry, dairy, and expert agribusiness consulting tailored for growth.</p>
+            <a href="#contact" class="btn">Work With Us</a>
+        </div>
+    </section>
+
+    <!-- Offerings Section -->
+    <section id="services" class="services-section">
+        <h2>What We Do</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🌱 Fresh Crops</h3>
+                <p>Locally grown, nutrient-rich seasonal fruits, grains, and vegetables cultivated with sustainable practices.</p>
+            </div>
+            <div class="card">
+                <h3>🐓 Quality Poultry</h3>
+                <p>Healthy, farm-fresh poultry products and eggs raised under strict bio-security and hygiene standards.</p>
+            </div>
+            <div class="card">
+                <h3>🥛 Pure Dairy</h3>
+                <p>Rich, unadulterated dairy products processed daily to guarantee freshness and premium taste.</p>
+            </div>
+            <div class="card">
+                <h3>📊 Agribusiness Consulting</h3>
+                <p>Professional guidance on farm setup, crop management, livestock scaling, and market optimization.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h2>About Toluwani Farm</h2>
+            <p>At Toluwani Farm, we bridge the gap between traditional farming wisdom and modern agricultural technology. We are dedicated to food security, environmental sustainability, and empowering next-generation agro-entrepreneurs through our specialized consulting frameworks.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <h2>Connect With Us</h2>
+        <p>Ready to buy fresh food or scale your agricultural business? Drop us a message.</p>
+        <form class="contact-form" id="farmForm">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email Address" required>
+            <select name="inquiryType" required>
+                <option value="" disabled selected>Select Inquiry Type</option>
+                <option value="crops">Buy Crops / Produce</option>
+                <option value="poultry">Poultry Orders</option>
+                <option value="dairy">Dairy Orders</option>
+                <option value="consulting">Agribusiness Consulting</option>
+            </select>
+            <textarea name="message" placeholder="How can we help you?" rows="5" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Toluwani Farm. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Live JavaScript Submission API Logic -->
+    <script>
+        document.getElementById('farmForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = this.querySelector('input[name="name"]').value;
+            const email = this.querySelector('input[name="email"]').value;
+            const inquiryType = this.querySelector('select[name="inquiryType"]').value;
+            const message = this.querySelector('textarea[name="message"]').value;
+
+            if (!name || !email || !inquiryType || !message) {
+                alert("Please fill out all fields before sending.");
+                return;
+            }
+
+            const submitBtn = this.querySelector('button');
+            submitBtn.innerText = "Sending Message...";
+            submitBtn.disabled = true;
+
+            // Submit straight to your live Formspree endpoint API
+            fetch('https://formspree.io/f/mvzekvzp', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    inquiry: inquiryType,
+                    message: message
+                })
+            })
+            .then(response => {
+                if (response.ok) {
+                    const contactSection = document.getElementById('contact');
+                    contactSection.innerHTML = `
+                        <div style="background-color: #edf4ed; border: 2px solid #2e7d32; padding: 40px; border-radius: 8px; max-width: 500px; margin: 0 auto; text-align: center;">
+                            <h2 style="margin-bottom: 15px; color: #2e7d32;">Thank You, ${name}!</h2>
+                            <p style="font-size: 16px; color: #333; margin-bottom: 20px; line-height: 1.6;">
+                                We received your inquiry regarding <strong>${inquiryType.toUpperCase()}</strong>. 
+                                Our Toluwani Farm team will review your message and email you at <strong>${email}</strong> within 24 hours.
+                            </p>
+                            <button onclick="window.location.reload()" class="btn">Send Another Message</button>
+                        </div>
+                    `;
+                } else {
+                    alert("Oops! There was a problem submitting your form. Please check your Formspree ID setup.");
+                    submitBtn.innerText = "Send Message";
+                    submitBtn.disabled = false;
+                }
+            })
+            .catch(error => {
+                alert("Network error. Please verify your internet connection.");
+                submitBtn.innerText = "Send Message";
+                submitBtn.disabled = false;
+            });
+        });
+    </script>
+
+</body>
+</html>
